@@ -1,0 +1,49 @@
+{
+  "name": "stream-mcp",
+  "version": "0.3.0",
+  "description": "Servidor MCP para o seu agente de IA cuidar da live: moderação e canal na Twitch e transmissões no YouTube.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "auth": "node --env-file-if-exists=.env dist/cli-auth.js",
+    "auth:youtube": "node --env-file-if-exists=.env dist/cli-auth-youtube.js",
+    "dev": "tsc --watch",
+    "test": "tsc && node --test test/*.test.mjs"
+  },
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "ws": "^8.22.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "bin": {
+    "stream-mcp": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "twitch",
+    "youtube-live",
+    "moderation",
+    "chat",
+    "ai-agent",
+    "claude",
+    "streaming",
+    "obs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinimvarjao/stream-mcp.git"
+  },
+  "homepage": "https://vinimvarjao.forjacorp.com/pt/blog/stream-mcp"
+}
