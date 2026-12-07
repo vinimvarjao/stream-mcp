@@ -1,49 +1,49 @@
-# stream-mcp
-
-**Servidor MCP para o seu agente de IA cuidar da live.** Peça ao Claude (ou a outro cliente MCP)
-para mudar o título, trocar as tags, dar timeout em alguém, abrir uma enquete ou criar as transmissões
-no YouTube, em português e sem sair do que você está fazendo.
+# stream-mcp: let your AI agent run your stream
 
 [![CI](https://github.com/vinimvarjao/stream-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/vinimvarjao/stream-mcp/actions/workflows/ci.yml)
-[![Licença: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue.svg)](LICENSE)
 
-> *In English:* an open-source MCP server that lets an AI agent run your stream: Twitch chat moderation,
-> title/category/tags, polls, VIPs, channel point rewards and YouTube Live broadcasts. Docs are in Brazilian Portuguese.
+**stream-mcp is a free, open-source MCP server for Twitch and YouTube Live.** Ask Claude (or another MCP
+client) to change your title and tags, time someone out, open a poll or create your YouTube broadcasts,
+in plain language and without leaving your game. English · [Português (Brasil)](README.pt-BR.md)
 
-[Por que eu fiz isso](https://vinimvarjao.forjacorp.com/pt/blog/stream-mcp) ·
-[Instalar](#instalar-no-seu-computador) · [YouTube](#youtube-opcional) · [Servidor 24 h](#rodar-num-servidor) ·
-[Segurança](SECURITY.md) · [Perguntas](#perguntas-frequentes)
+[Why I built it](https://vinimvarjao.forjacorp.com/en/blog/stream-mcp) ·
+[Install](#install-on-your-computer) · [YouTube](#youtube-optional) · [Server](#run-it-on-a-server) ·
+[Security](SECURITY.md) · [FAQ](#faq)
 
-## O que dá para pedir
+> Tool descriptions and server messages are in Brazilian Portuguese. Agents handle that fine and answer
+> in whatever language you use.
 
-- "Muda o título da live, agora estou jogando Split Fiction."
-- "Troca as tags para `coop`, `ptbr`."
-- "Dá timeout de 10 minutos nesse perfil que está mandando spam."
-- "O que o chat falou nos últimos 5 minutos?"
-- "Abre uma enquete: qual jogo vem depois?"
+## What can you ask?
 
-## O que ele faz
+- "Change the stream title, I'm playing Split Fiction now."
+- "Replace the tags with `coop` and `english`."
+- "Give that spammer a 10 minute timeout."
+- "What did chat say in the last 5 minutes?"
+- "Start a poll: which game next?"
 
-| Área | Ferramentas |
+## What does it do?
+
+| Area | Tools |
 | --- | --- |
-| Chat | ler, enviar, anunciar, fixar, apagar, ajustar modos (lento, seguidores, inscritos) |
-| Moderação | timeout, ban, desban, lista de banidos, VIPs |
-| Canal | título, categoria, tags, enquetes, recompensas de pontos, clipes, shoutout |
-| Consulta | estado da live, seguidores, quem está no chat, eventos recentes (follow, sub, bits, raid) |
-| YouTube | listar chaves e transmissões, criar e editar transmissões |
+| Chat | read, send, announce, pin, delete, chat modes (slow, followers, subscribers) |
+| Moderation | timeout, ban, unban, banned list, VIPs |
+| Channel | title, category, tags, polls, channel point rewards, clips, shoutouts |
+| Insight | live status, followers, chatters, recent events (follow, sub, bits, raid) |
+| YouTube | list stream keys and broadcasts, create and edit broadcasts |
 
-São 31 ferramentas da Twitch e 4 do YouTube. Ban, timeout, apagar mensagem e tirar VIP exigem `confirm: true`.
+31 Twitch tools and 4 YouTube tools. Ban, timeout, delete message and remove VIP require `confirm: true`.
 
-## Instalar no seu computador
+## Install on your computer
 
-Precisa de [Node.js 22+](https://nodejs.org), Git e um cliente MCP, como o [Claude Code](https://claude.com/claude-code).
+You need [Node.js 22+](https://nodejs.org), Git and an MCP client such as [Claude Code](https://claude.com/claude-code).
 
-**1. Crie o app na Twitch.** Em [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps)
-(a conta precisa de verificação em duas etapas), registre um app do tipo **Confidential** com a URL de
-redirecionamento `http://localhost:3000`. Copie o Client ID e gere um Client Secret.
+**1. Create a Twitch app.** At [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps) (your account
+needs two-factor authentication), register a **Confidential** app with the redirect URL `http://localhost:3000`.
+Copy the Client ID and generate a Client Secret.
 
-**2. Baixe e autorize.** O último comando pergunta as credenciais, grava o `.env` e abre a Twitch no navegador.
-Entre com a conta do canal.
+**2. Download and authorise.** The last command asks for the credentials, writes `.env` and opens Twitch in
+your browser. Sign in with the channel's account.
 
 ```bash
 git clone https://github.com/vinimvarjao/stream-mcp.git
@@ -53,26 +53,26 @@ npm run build
 npm run auth
 ```
 
-**3. Ligue no seu agente.** No Claude Code, dentro da pasta do projeto:
+**3. Connect your agent.** With Claude Code, from the project folder:
 
 ```bash
 claude mcp add stream -- node --env-file="$PWD/.env" "$PWD/dist/index.js"
 ```
 
-Em outros clientes, use o comando `node` com os argumentos `--env-file=/caminho/stream-mcp/.env` e
-`/caminho/stream-mcp/dist/index.js`.
+In other clients, use the command `node` with the arguments `--env-file=/path/stream-mcp/.env` and
+`/path/stream-mcp/dist/index.js`.
 
-**4. Teste.** Peça: "qual é o estado da minha live?".
+**4. Try it.** Ask: "what's the status of my stream?"
 
-Neste modo o servidor só roda enquanto o cliente está aberto, e o `read_chat` só vê o que chegou desde então.
+In this mode the server only runs while your client is open, and `read_chat` only sees messages since then.
 
-## YouTube (opcional)
+## YouTube (optional)
 
-1. No [Google Cloud Console](https://console.cloud.google.com), crie um projeto, ative a **YouTube Data API v3**
-   e crie um cliente OAuth do tipo **App para computador**.
-2. **Publique o app** na tela de consentimento. Em modo "teste", o Google expira a autorização em 7 dias.
-3. O canal precisa estar com as transmissões ao vivo ativadas no YouTube Studio.
-4. Coloque no `.env` e autorize:
+1. In the [Google Cloud Console](https://console.cloud.google.com), create a project, enable the
+   **YouTube Data API v3** and create an OAuth client of type **Desktop app**.
+2. **Publish the app** on the consent screen. In "testing" mode Google expires the authorisation after 7 days.
+3. Live streaming must be enabled for your channel in YouTube Studio.
+4. Add to `.env`, then authorise:
 
 ```
 YOUTUBE_CLIENT_ID=...
@@ -84,23 +84,23 @@ YOUTUBE_STREAMS=Default stream key
 npm run auth:youtube
 ```
 
-Com o servidor ligado, quando a live da Twitch abre ele:
+While the server is running and your Twitch stream starts, it:
 
-- cria uma transmissão **pública** no YouTube, com o mesmo título, para cada chave de `YOUTUBE_STREAMS`
-  (para horizontal e vertical juntas, liste as duas: `Vertical,Default stream key`);
-- copia mudanças de título para o YouTube (categoria: Just Chatting vira "Pessoas e blogs", o resto vira "Jogos");
-- depois que a live fecha, deixa a gravação como **não listada**.
+- creates a **public** YouTube broadcast with the same title for each key in `YOUTUBE_STREAMS`
+  (for horizontal plus vertical, list both: `Vertical,Default stream key`);
+- copies title changes to YouTube (Just Chatting maps to "People & Blogs", everything else to "Gaming");
+- after the stream ends, sets the recording to **unlisted**.
 
-O servidor não envia vídeo: quem transmite é o OBS (ou o programa que você usa).
+The server sends no video: OBS (or your streaming software) does that.
 
-## Rodar num servidor
+## Run it on a server
 
-Para o chat ficar sendo lido o tempo todo e o YouTube ser criado sozinho, rode o contêiner num servidor com
-HTTPS (Coolify, VPS com Caddy etc.). Defina no `.env`:
+To keep reading chat all the time and create YouTube broadcasts automatically, run the container on a server
+with HTTPS (Coolify, a VPS with Caddy, and so on). Set in `.env`:
 
-- `MCP_AUTH_TOKEN`: gere com `openssl rand -hex 32`;
-- `TWITCH_REFRESH_TOKEN`: campo `refresh_token` de `~/.twitch-mcp/tokens.json`;
-- `YOUTUBE_REFRESH_TOKEN`, se usar YouTube: de `~/.twitch-mcp/youtube-tokens.json`.
+- `MCP_AUTH_TOKEN`: generate with `openssl rand -hex 32`;
+- `TWITCH_REFRESH_TOKEN`: the `refresh_token` field of `~/.twitch-mcp/tokens.json`;
+- `YOUTUBE_REFRESH_TOKEN`, if you use YouTube: from `~/.twitch-mcp/youtube-tokens.json`.
 
 ```bash
 docker build -t stream-mcp .
@@ -110,45 +110,45 @@ docker build -t stream-mcp .
 docker run -d --env-file .env -p 127.0.0.1:8080:8080 -v stream-mcp-data:/data stream-mcp
 ```
 
-Aponte seu proxy HTTPS para a porta 8080 (`GET /health` responde `ok`) e conecte:
+Point your HTTPS proxy at port 8080 (`GET /health` answers `ok`) and connect:
 
 ```bash
-claude mcp add --transport http stream https://seu-dominio/mcp --header "Authorization: Bearer SEU_TOKEN"
+claude mcp add --transport http stream https://your-domain/mcp --header "Authorization: Bearer YOUR_TOKEN"
 ```
 
-Rode **uma única instância**: o token e o buffer do chat não são compartilhados.
+Run **a single instance**: the token and the chat buffer are not shared.
 
-## Agente mod (opcional)
+## Mod agent (optional)
 
-Para um agente agir sozinho durante a live:
+To let an agent act on its own during a stream:
 
-- `MCP_MOD_TOKEN`: segundo token, que só libera as ferramentas de `MOD_TOOLS` (`src/server.ts`), sem ban nem timeout.
-- `AGENT_WEBHOOK_URL`: com a live aberta e novidade no chat, o servidor chama esse endereço a cada
-  `AGENT_INTERVAL_MINUTES` (padrão 5). `!jogo` do dono ou de mod antecipa a chamada.
+- `MCP_MOD_TOKEN`: a second token that only unlocks the `MOD_TOOLS` list (`src/server.ts`), with no ban or timeout.
+- `AGENT_WEBHOOK_URL`: while live and with new chat activity, the server calls this URL every
+  `AGENT_INTERVAL_MINUTES` (default 5). `!jogo` from the owner or a mod triggers it early.
 
-## Perguntas frequentes
+## FAQ
 
-**Substitui um mod humano?** Cobre o operacional e o mod que não pôde aparecer. Ele não fica de olho sozinho:
-age quando você pede, ou pelo agente mod opcional, que não bane nem dá timeout.
+**Does it replace a human mod?** It covers the chores, and the day your mod can't make it. It doesn't watch on
+its own: it acts when you ask, or through the optional mod agent, which cannot ban or time out.
 
-**É de graça?** O código é livre (GPL-3.0). O agente de IA, o servidor e o domínio são por sua conta;
-a API do YouTube tem cota diária.
+**Is it free?** The code is free software (GPL-3.0). The AI agent, server and domain are on you, and the
+YouTube API has a daily quota.
 
-**Funciona só com o Claude?** É MCP, então serve em clientes que falem MCP por stdio ou HTTP. Eu uso com o Claude.
+**Does it only work with Claude?** It speaks MCP over stdio or HTTP, so MCP clients can use it. I use Claude.
 
-**Meus dados passam por você?** Não. Você cria os seus apps e roda o seu servidor.
+**Does my data go through you?** No. You create your own apps and run your own server.
 
-## Limites
+## Limits
 
-- `read_chat` guarda até 500 mensagens, desde que o servidor subiu.
-- `update_reward` só edita recompensas criadas por este app.
-- Não há ferramenta para termos do AutoMod, anúncios pagos ou latência.
+- `read_chat` keeps up to 500 messages since the server started.
+- `update_reward` only edits rewards created by this app.
+- No tools for AutoMod terms, paid ads or latency.
 
-## Desenvolvimento
+## Development
 
-`npm test` compila e roda os testes com Twitch e YouTube simulados.
+`npm test` builds and runs the tests against a mocked Twitch and YouTube.
 
-## Licença e créditos
+## Licence and credits
 
-[GPL-3.0-or-later](LICENSE). Começou como adaptação de
-[twitch-mcp-server](https://github.com/herve80100-commits/twitch-mcp-server) (MIT); veja [NOTICE](NOTICE).
+[GPL-3.0-or-later](LICENSE). It started as an adaptation of
+[twitch-mcp-server](https://github.com/herve80100-commits/twitch-mcp-server) (MIT); see [NOTICE](NOTICE).
