@@ -125,6 +125,10 @@ Para um agente agir sozinho durante a live:
 - `AGENT_WEBHOOK_URL`: com a live aberta e novidade no chat, o servidor chama esse endereço a cada
   `AGENT_INTERVAL_MINUTES` (padrão 5). `!jogo` do dono ou de mod antecipa a chamada.
 
+## Funciona bem com
+
+O [Enquadraê](https://github.com/Pdroinho/enquadrae) é um app livre e gratuito que mostra o chat e os alertas por cima do jogo, no Windows e no Linux. Ele mostra o que acontece na live e o stream-mcp age sobre ela.
+
 ## Perguntas frequentes
 
 **Substitui um mod humano?** Cobre o operacional e o mod que não pôde aparecer. Ele não fica de olho sozinho:

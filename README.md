@@ -126,6 +126,10 @@ To let an agent act on its own during a stream:
 - `AGENT_WEBHOOK_URL`: while live and with new chat activity, the server calls this URL every
   `AGENT_INTERVAL_MINUTES` (default 5). `!jogo` from the owner or a mod triggers it early.
 
+## Works well with
+
+[Enquadraê](https://github.com/Pdroinho/enquadrae) is a free, open-source app that shows your chat and alerts over the game, on Windows and Linux. It shows what is happening on the stream and stream-mcp acts on it.
+
 ## FAQ
 
 **Does it replace a human mod?** It covers the chores, and the day your mod can't make it. It doesn't watch on
